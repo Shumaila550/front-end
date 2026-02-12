@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EliteBlog - Professional Blogging</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#0f172a;
+    color:white;
+    transition:0.4s;
+}
+
+body.light{
+    background:#f5f7fa;
+    color:#111;
+}
+
+/* Navbar */
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 8%;
+    position:sticky;
+    top:0;
+    backdrop-filter:blur(10px);
+    background:rgba(0,0,0,0.4);
+}
+
+body.light nav{
+    background:rgba(255,255,255,0.8);
+}
+
+nav h2{
+    font-weight:700;
+    background: linear-gradient(to right,#38bdf8,#a78bfa);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+nav ul{
+    display:flex;
+    gap:25px;
+    list-style:none;
+}
+
+nav ul li{
+    cursor:pointer;
+}
+
+.toggle-btn{
+    padding:8px 15px;
+    border:none;
+    border-radius:20px;
+    background:#38bdf8;
+    color:white;
+    cursor:pointer;
+}
+
+/* Hero */
+.hero{
+    text-align:center;
+    padding:120px 20px;
+}
+
+.hero h1{
+    font-size:48px;
+    margin-bottom:20px;
+    background: linear-gradient(to right,#38bdf8,#a78bfa);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero p{
+    font-size:18px;
+    margin-bottom:30px;
+    opacity:0.8;
+}
+
+.hero button{
+    padding:14px 30px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(to right,#38bdf8,#a78bfa);
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+}
+
+/* Blog Grid */
+.blogs{
+    padding:60px 8%;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.card{
+    padding:25px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(10px);
+    transition:0.4s;
+    cursor:pointer;
+}
+
+body.light .card{
+    background:white;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card h3{
+    margin-bottom:15px;
+}
+
+.card p{
+    font-size:14px;
+    opacity:0.8;
+}
+
+/* Modal */
+.modal{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.7);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    visibility:hidden;
+    opacity:0;
+    transition:0.4s;
+}
+
+.modal.active{
+    visibility:visible;
+    opacity:1;
+}
+
+.modal-content{
+    background:white;
+    color:black;
+    padding:30px;
+    width:80%;
+    max-width:500px;
+    border-radius:15px;
+}
+
+.close{
+    text-align:right;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+/* Footer */
+footer{
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+    opacity:0.6;
+}
+
+@media(max-width:768px){
+    .hero h1{
+        font-size:32px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <h2>EliteBlog</h2>
+    <ul>
+        <li>Home</li>
+        <li>Articles</li>
+        <li>About</li>
+        <li>Contact</li>
+    </ul>
+    <button class="toggle-btn" onclick="toggleMode()">Light Mode</button>
+</nav>
+
+<section class="hero">
+    <h1>Think. Write. Inspire.</h1>
+    <p>A premium blogging platform UI designed for professionals.</p>
+    <button>Explore Articles</button>
+</section>
+
+<section class="blogs">
+    <div class="card" onclick="openModal('Frontend Roadmap','Complete step by step roadmap to become frontend developer in 2026.')">
+        <h3>Frontend Roadmap</h3>
+        <p>Become a professional web developer this year.</p>
+    </div>
+
+    <div class="card" onclick="openModal('UI/UX Design','Latest design trends and tools every designer must know.')">
+        <h3>UI/UX Trends</h3>
+        <p>Modern UI principles that convert users.</p>
+    </div>
+
+    <div class="card" onclick="openModal('Blogging Income','How blogging can generate passive income online.')">
+        <h3>Earn from Blogging</h3>
+        <p>Turn your ideas into income.</p>
+    </div>
+</section>
+
+<footer>
+    © 2026 EliteBlog | Premium UI Design
+</footer>
+
+<!-- Modal -->
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <div class="close" onclick="closeModal()">X</div>
+        <h2 id="modalTitle"></h2>
+        <p id="modalText"></p>
+    </div>
+</div>
+
+<script>
+function toggleMode(){
+    document.body.classList.toggle("light");
+}
+
+function openModal(title,text){
+    document.getElementById("modalTitle").innerText=title;
+    document.getElementById("modalText").innerText=text;
+    document.getElementById("modal").classList.add("active");
+}
+
+function closeModal(){
+    document.getElementById("modal").classList.remove("active");
+}
+</script>
+
+</body>
+</html>
